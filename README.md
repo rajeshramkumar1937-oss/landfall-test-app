@@ -5,8 +5,8 @@ Thank you for testing Landfall. This page is only for invited testers in India.
 ## Download
 
 1. On your Android phone, open this page in Chrome.
-2. Go to **[Latest test app](https://github.com/rajeshramkumar1937-oss/landfall-test-app/releases/latest)**.
-3. Under **Assets**, tap the file whose name ends in **.apk** (about 105 MB; use Wi-Fi).
+2. Go to **[Test app downloads](https://github.com/rajeshramkumar1937-oss/landfall-test-app/releases)**.
+3. Under the newest release, open **Assets** and tap the file whose name ends in **.apk** (about 105 MB; use Wi-Fi).
 4. If Chrome warns that the file may be harmful, tap **Download anyway**. The warning appears for every app that does not come from the Play Store.
 
 ## Install
