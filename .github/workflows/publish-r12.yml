@@ -1,0 +1,26 @@
+name: Publish Landfall r12 for testers
+on:
+  push:
+    branches: [claude/project-thread-ack7nz]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check file
+        run: echo "73919493240122a632a17899ac5271a13592c919e25efd4c59a9f80cd7a5f24c  staging/landfall-1.0-r12.apk" | sha256sum -c -
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s\n' "Landfall 1.0 preview (build r12, 14 Dec 2026). Android only." "" \
+            "1. Tap **landfall-1.0-r12.apk** below (use Wi-Fi, about 98 MB)." \
+            "2. Open it and allow Chrome to install apps if asked, then tap Install." \
+            "3. Open Landfall, tap I agree, and allow location, camera and microphone. No code needed." "" \
+            "7-day trial. Please don't tap Upgrade; buying is not switched on yet." "" \
+            "SHA-256: 73919493240122a632a17899ac5271a13592c919e25efd4c59a9f80cd7a5f24c" > notes.md
+          gh release create v37-r12 staging/landfall-1.0-r12.apk \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Landfall 1.0 preview (r12)" --notes-file notes.md --latest
